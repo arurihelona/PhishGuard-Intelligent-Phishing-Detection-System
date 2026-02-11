@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        input {
+            padding: 12px;
+            width: 350px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #22c55e;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🛡️ PhishGuard</h1>
+    <p>Real-time phishing detection for suspicious URLs</p>
+
+    <input id="url" placeholder="Enter suspicious URL">
+    <br><br>
+    <button onclick="scan()">Scan URL</button>
+
+    <h2 id="result"></h2>
+    <ul id="reasons" style="text-align:left;"></ul>
+</div>
+
+<script>
+function scan() {
+    const url = document.getElementById("url").value;
+
+    fetch("/scan", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({url: url})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = "Result: " + data.result;
+
+        let list = "";
+        data.reasons.forEach(r => {
+            list += "<li>" + r + "</li>";
+        });
+
+        document.getElementById("reasons").innerHTML = list;
+    });
+}
+</script>
+
+</body>
+</html>
